@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OXSNIPER GOLD</title>
+
+  <script src="https://s3.tradingview.com/tv.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: white;
+    }
+
+    .header {
+      padding: 20px;
+      background: #0b0b0b;
+      border-bottom: 1px solid #222;
+    }
+
+    .title {
+      color: gold;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #111;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #222;
+    }
+
+    .price {
+      font-size: 28px;
+      color: white;
+    }
+
+    .signal-buy {
+      color: #00ff88;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .signal-sell {
+      color: #ff3b3b;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .signal-wait {
+      color: #ffd700;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stat {
+      background: #0a0a0a;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid #222;
+    }
+
+    #tradingview_chart {
+      height: 500px;
+    }
+
+    .live {
+      color: red;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0.4; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="title">OXSNIPER GOLD 🔥</div>
+    <div class="live">LIVE MARKET SIGNALS</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container">
+
+    <!-- PRICE & SIGNAL -->
+    <div class="card">
+      <h3>XAU/USD Price</h3>
+      <div class="price" id="price">3375.20</div>
+
+      <hr style="border:1px solid #222"/>
+
+      <h3>Signal</h3>
+      <div id="signal" class="signal-buy">BUY</div>
+
+      <p>Entry: 3375.20</p>
+      <p>Take Profit: 3382.50</p>
+      <p>Stop Loss: 3370.80</p>
+      <p>Confidence: 91%</p>
+
+      <div class="grid-stats">
+        <div class="stat">
+          Win Rate<br/>
+          <b>82%</b>
+        </div>
+
+        <div class="stat">
+          Signals<br/>
+          <b>12</b>
+        </div>
+
+        <div class="stat">
+          Status<br/>
+          <b style="color:#00ff88">LIVE</b>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHART -->
+    <div class="card">
+      <h3>Gold Chart (XAUUSD)</h3>
+      <div id="tradingview_chart"></div>
+    </div>
+
+  </div>
+
+  <script>
+    // TradingView Chart
+    new TradingView.widget({
+      container_id: "tradingview_chart",
+      width: "100%",
+      height: 500,
+      symbol: "XAUUSD",
+      interval: "1",
+      theme: "dark",
+      style: "1",
+      locale: "en",
+      toolbar_bg: "#000000",
+      hide_top_toolbar: false,
+      enable_publishing: false,
+      allow_symbol_change: true
+    });
+
+    // Fake Live Updates (Simulation)
+    function updateData() {
+      let price = (3370 + Math.random() * 20).toFixed(2);
+      document.getElementById("price").innerText = price;
+
+      let signals = ["BUY", "SELL", "WAIT"];
+      let signal = signals[Math.floor(Math.random() * signals.length)];
+
+      let signalEl = document.getElementById("signal");
+      signalEl.innerText = signal;
+
+      if (signal === "BUY") {
+        signalEl.className = "signal-buy";
+      } else if (signal === "SELL") {
+        signalEl.className = "signal-sell";
+      } else {
+        signalEl.className = "signal-wait";
+      }
+    }
+
+    setInterval(updateData, 3000);
+  </script>
+
+</body>
+</html>
